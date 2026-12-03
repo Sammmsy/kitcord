@@ -114,6 +114,59 @@ const halle2 = {
   ],
 };
 
+/** [pizza]Werk: a row of 6 small tables (A1–F1) above 5 long vertical tables (A2–E2). */
+const pizza = {
+  width: 1000,
+  height: 390,
+  labelSize: 18,
+  walls: [],
+  blocks: [],
+  groups: { A: "#c0151b", B: "#1f5f9a", C: "#1f7a1f", D: "#f57c1f", E: "#e0951a", F: "#7a35b0" },
+  tables: [
+    // Row 1: small horizontal tables
+    ...[72, 247, 421, 579, 745, 903].map((x, i) => (
+      { id: `${"ABCDEF"[i]}1`, group: "ABCDEF"[i], orient: "h", x, y: 22, w: 76, h: 26 }
+    )),
+    // Row 2: long vertical tables
+    ...[[76, 65], [267, 61], [474, 60], [678, 60], [870, 60]].map(([x, w], i) => (
+      { id: `${"ABCDE"[i]}2`, group: "ABCDE"[i], orient: "v", x, y: 113, w, h: 248 }
+    )),
+  ],
+};
+
+/** [koeri]Werk: A1–A7 long horizontal tables on the right, B1–B3 vertical tables bottom left. */
+const koeri = {
+  width: 575,
+  height: 690,
+  labelSize: 20,
+  walls: [],
+  blocks: [],
+  groups: { A: "#f03a1a", B: "#444b52" },
+  tables: shift([
+    ...[[470, 74, 174], [470, 172, 174], [470, 270, 174], [470, 368, 174], [447, 461, 197], [447, 549, 197], [447, 640, 197]]
+      .map(([x, y, w], i) => ({ id: `A${i + 1}`, group: "A", orient: "h", x, y, w, h: 37 })),
+    ...[128, 221, 314].map((x, i) => ({ id: `B${i + 1}`, group: "B", orient: "v", x, y: 598, w: 32, h: 115 })),
+  ], -100, -50),
+};
+
+/** Außenbereich: A1–A7 on the left, three columns B/C/D (7 tables each) on the right. */
+const aussen = {
+  width: 660,
+  height: 460,
+  labelSize: 18,
+  walls: [],
+  blocks: [],
+  groups: { A: "#e8381b", B: "#1f7a1f", C: "#1c2fb5", D: "#6a1fb0" },
+  tables: shift([
+    ...Array.from({ length: 7 }, (_, i) => (
+      { id: `A${i + 1}`, group: "A", orient: "h", x: 110, y: Math.round(137 + i * 50.5), w: 64, h: 35 }
+    )),
+    ...[["B", 564, 44], ["C", 621, 46], ["D", 680, 48]].flatMap(([group, x, w]) =>
+      Array.from({ length: 7 }, (_, i) => (
+        { id: `${group}${i + 1}`, group, orient: "h", x, y: Math.round(182 + i * 56.2), w, h: 35 }
+      ))),
+  ], -90, -117),
+};
 
 export const MAP_SIZE = { width: 948, height: 704 };
 
@@ -123,10 +176,10 @@ export const MAP_SIZE = { width: 948, height: 704 };
  */
 export const AREAS = [
   { id: "halle1", name: "Halle 1", fill: "#ff8a4c", points: "12,20 275,20 275,245 12,245", label: [143, 132], layout: halle1 },
-  { id: "koeri", name: "[koeri]Werk", fill: "#ffa45a", points: "12,248 275,248 275,465 12,465", label: [143, 356], layout: null },
+  { id: "koeri", name: "[koeri]Werk", fill: "#ffa45a", points: "12,248 275,248 275,465 12,465", label: [143, 356], layout: koeri },
   { id: "halle2", name: "Halle 2", fill: "#5b8fc9", points: "278,20 646,20 646,242 527,242 527,193 278,193", label: [462, 105], layout: halle2 },
-  { id: "pizza", name: "[pizza]Werk", fill: "#3fb6c4", points: "650,20 930,20 930,230 818,230 818,280 664,280 664,242 650,242", label: [788, 135], layout: null },
-  { id: "aussen", name: "Außenbereich", fill: "#fbe6d8", light: true, points: "280,194 526,194 526,472 280,472", label: [410, 323], layout: null },
+  { id: "pizza", name: "[pizza]Werk", fill: "#3fb6c4", points: "650,20 930,20 930,230 818,230 818,280 664,280 664,242 650,242", label: [788, 135], layout: pizza },
+  { id: "aussen", name: "Außenbereich", fill: "#fbe6d8", light: true, points: "280,194 526,194 526,472 280,472", label: [410, 323], layout: aussen },
   { id: "cafeteria", name: "Cafeteria", fill: "#a86a82", points: "538,245 664,245 664,280 752,280 752,343 800,343 800,280 916,280 916,646 606,646 606,561 538,561", label: [734, 432], layout: cafeteria },
 ];
 
