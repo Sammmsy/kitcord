@@ -69,22 +69,49 @@ window.leafletReady.then((L) => {
         maxZoom: 19
     }).addTo(map);
 
-    saveButton.addEventListener('click', () => {
-        const center = map.getCenter();
-        const location = [center.lat, center.lng];
-
+    function saveLocation(location) {
         if (!isWithinBounds(location)) {
-            status.textContent = 'This location is outside the campus map bounds and cannot be saved.';
-            return;
+            status.textContent = 'Your current location is outside the campus map bounds and cannot be saved.';
+            return false;
         }
 
         try {
             localStorage.setItem(savedLocationKey, JSON.stringify(location));
             updateSavedLocation(location);
+            map.setView(location, Math.max(map.getZoom(), 17));
+            return true;
         } catch (error) {
             console.error('Could not save map location', error);
             status.textContent = 'Could not save the location in this browser.';
+            return false;
         }
+    }
+
+    saveButton.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+            status.textContent = 'Location is not available in this browser.';
+            return;
+        }
+
+        saveButton.disabled = true;
+        status.textContent = 'Getting your current location…';
+        navigator.geolocation.getCurrentPosition(
+            position => {
+                saveLocation([position.coords.latitude, position.coords.longitude]);
+                saveButton.disabled = false;
+            },
+            error => {
+                console.error('Could not get current location', error);
+                const messages = {
+                    1: 'Location permission was denied. Allow location access and try again.',
+                    2: 'Your current location could not be determined. Try again.',
+                    3: 'Getting your location timed out. Try again.'
+                };
+                status.textContent = messages[error.code] || 'Could not get your current location.';
+                saveButton.disabled = false;
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
     });
 
     goButton.addEventListener('click', () => {
