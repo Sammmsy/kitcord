@@ -124,6 +124,71 @@ html {
     font-size: 12px;
 }
 
+.share-card h2 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -.03em;
+}
+
+.share-card .intro {
+    margin-bottom: 20px;
+}
+
+.share-link {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3e5;
+    border-radius: 9px;
+    color: var(--ink);
+    background: #fafbfb;
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow-wrap: anywhere;
+    resize: vertical;
+}
+
+.share-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.share-privacy {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.shared-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.share-detail {
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fafbfb;
+}
+
+.share-detail h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.share-detail p, .share-detail ul {
+    margin: 0;
+    color: #536171;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.share-detail ul {
+    padding-left: 18px;
+}
+
 .map-actions button:disabled {
     opacity: .55;
     cursor: not-allowed;
@@ -520,8 +585,24 @@ h1 {
 
 @media (max-width: 700px) {
     .site-header {
-        height: 62px;
-        padding: 0 18px;
+        height: auto;
+        min-height: 62px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .main-nav {
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .nav-link {
+        padding: 8px 9px;
+        font-size: 12px;
     }
 
     .page-shell {

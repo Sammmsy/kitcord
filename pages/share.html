@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Share your timetable, campus location, and mensa seat.">
+  <title>Share | Weekly Planner</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../js/share-page.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Weekly Planner home">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>Weekly Planner</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="../index.html">Timetable</a>
+      <a class="nav-link" href="campus-map.html">Campus</a>
+      <a class="nav-link" href="mensa-planner.html">Mensa</a>
+      <a class="nav-link active" href="share.html" aria-current="page">Share</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">MAKE PLANS TOGETHER</p>
+        <h1>Share</h1>
+        <p class="intro">Share your timetable, campus location, and mensa seat with one link.</p>
+      </div>
+    </section>
+
+    <section id="create-share" class="planner-card share-card">
+      <h2>Share your saved details</h2>
+      <p id="share-summary" class="intro"></p>
+      <label class="field-label" for="share-link">Share link</label>
+      <textarea id="share-link" class="share-link" rows="3" readonly></textarea>
+      <div class="share-actions">
+        <button id="copy-share-link" class="button button-primary" type="button">Copy link</button>
+        <p id="copy-status" class="location-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="share-privacy">The link contains the shared details and is not encrypted. Anyone with it can view them. No data is uploaded.</p>
+    </section>
+
+    <section id="shared-details" class="planner-card share-card" hidden>
+      <h2>Shared details</h2>
+      <p id="shared-status" class="intro" role="status" aria-live="polite">This information was shared with you.</p>
+      <div id="shared-content" class="shared-content"></div>
+    </section>
+  </main>
+</body>
+</html>
