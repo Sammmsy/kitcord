@@ -12,6 +12,7 @@ const copyButton = document.querySelector("#copy-share-code");
 const copyStatus = document.querySelector("#copy-status");
 const linkSummary = document.querySelector("#share-summary");
 const viewSharedCode = document.querySelector("#view-shared-code");
+const openShareForm = document.querySelector("#open-share-form");
 const openShareStatus = document.querySelector("#open-share-status");
 const sharedStatus = document.querySelector("#shared-status");
 const sharedContent = document.querySelector("#shared-content");
@@ -125,7 +126,8 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-viewSharedCode.addEventListener("click", () => {
+function openSharedCode(event) {
+  event.preventDefault();
   openShareStatus.textContent = "";
   const token = sharedCodeField.value.replace(/\s+/g, "");
   if (!token) {
@@ -134,7 +136,10 @@ viewSharedCode.addEventListener("click", () => {
     return;
   }
   showSharedData(token);
-});
+}
+
+if (viewSharedCode) viewSharedCode.addEventListener("click", openSharedCode);
+else if (openShareForm) openShareForm.addEventListener("submit", openSharedCode);
 
 document.querySelector("#back-to-share").addEventListener("click", () => {
   sharedSection.hidden = true;
