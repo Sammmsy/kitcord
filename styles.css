@@ -159,6 +159,12 @@ html {
     font-size: 12px;
 }
 
+.open-share-form {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
 .shared-content {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -187,6 +193,10 @@ html {
 
 .share-detail ul {
     padding-left: 18px;
+}
+
+#back-to-share {
+    margin-top: 20px;
 }
 
 .map-actions button:disabled {

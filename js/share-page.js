@@ -5,13 +5,30 @@ import { decodeShareData, encodeShareData } from "./share-data.js";
 
 const createSection = document.querySelector("#create-share");
 const sharedSection = document.querySelector("#shared-details");
-const linkField = document.querySelector("#share-link");
-const copyButton = document.querySelector("#copy-share-link");
+const codeField = document.querySelector("#share-code");
+const sharedCodeField = document.querySelector("#shared-code");
+const copyButton = document.querySelector("#copy-share-code");
 const copyStatus = document.querySelector("#copy-status");
 const linkSummary = document.querySelector("#share-summary");
+const openShareForm = document.querySelector("#open-share-form");
+const openShareStatus = document.querySelector("#open-share-status");
 const sharedStatus = document.querySelector("#shared-status");
 const sharedContent = document.querySelector("#shared-content");
 const shareToken = new URLSearchParams(location.hash.slice(1)).get("share");
+
+function showSharedData(token) {
+  try {
+    const data = decodeShareData(token);
+    renderSharedDetails(data);
+    sharedStatus.textContent = "This information was shared with you.";
+    sharedContent.hidden = false;
+    createSection.hidden = true;
+    sharedSection.hidden = false;
+  } catch (error) {
+    openShareStatus.textContent = error.message;
+    sharedCodeField.focus();
+  }
+}
 
 function addDetail(parent, title, content) {
   const section = document.createElement("section");
@@ -78,41 +95,42 @@ function renderSharedDetails(data) {
 }
 
 if (shareToken) {
-  createSection.hidden = true;
-  sharedSection.hidden = false;
-  try {
-    renderSharedDetails(decodeShareData(shareToken));
-  } catch (error) {
-    sharedStatus.textContent = error.message;
-    sharedContent.hidden = true;
-  }
-} else {
-  const data = {
-    events: loadEvents(),
-    location: loadCampusLocation(),
-    mensa: loadMensaTable(),
-  };
-  const eventCount = Object.keys(data.events).length;
-  const locationCount = Number(Boolean(data.location));
-  const mensaCount = Number(Boolean(data.mensa));
-  const itemCount = eventCount + locationCount + mensaCount;
-  const token = encodeShareData(data);
-  const url = new URL(location.href);
-  url.hash = `share=${token}`;
-  linkField.value = url.href;
-  linkSummary.textContent = itemCount
-    ? `Ready to share ${eventCount} timetable event${eventCount === 1 ? "" : "s"}${locationCount ? ", your campus location" : ""}${mensaCount ? ", and your mensa seat" : ""}.`
-    : "Nothing is saved to share yet. You can still share this link, and update it after saving your details.";
-
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(linkField.value);
-      copyStatus.textContent = "Share link copied.";
-    } catch (error) {
-      console.error("Could not copy share link", error);
-      linkField.focus();
-      linkField.select();
-      copyStatus.textContent = "Could not access the clipboard. Select and copy the link above.";
-    }
-  });
+  showSharedData(shareToken);
 }
+
+const data = {
+  events: loadEvents(),
+  location: loadCampusLocation(),
+  mensa: loadMensaTable(),
+};
+const eventCount = Object.keys(data.events).length;
+const locationCount = Number(Boolean(data.location));
+const mensaCount = Number(Boolean(data.mensa));
+const itemCount = eventCount + locationCount + mensaCount;
+codeField.value = encodeShareData(data);
+linkSummary.textContent = itemCount
+  ? `Ready to share ${eventCount} timetable event${eventCount === 1 ? "" : "s"}${locationCount ? ", your campus location" : ""}${mensaCount ? ", and your mensa seat" : ""}.`
+  : "Nothing is saved to share yet. You can still create a code, and update it after saving your details.";
+
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(codeField.value);
+    copyStatus.textContent = "Share code copied.";
+  } catch (error) {
+    console.error("Could not copy share code", error);
+    codeField.focus();
+    codeField.select();
+    copyStatus.textContent = "Could not access the clipboard. Select and copy the code above.";
+  }
+});
+
+openShareForm.addEventListener("submit", event => {
+  event.preventDefault();
+  openShareStatus.textContent = "";
+  showSharedData(sharedCodeField.value.trim());
+});
+
+document.querySelector("#back-to-share").addEventListener("click", () => {
+  sharedSection.hidden = true;
+  createSection.hidden = false;
+});

@@ -32,21 +32,30 @@
     </section>
 
     <section id="create-share" class="planner-card share-card">
-      <h2>Share your saved details</h2>
+      <h2>Create a share code</h2>
       <p id="share-summary" class="intro"></p>
-      <label class="field-label" for="share-link">Share link</label>
-      <textarea id="share-link" class="share-link" rows="3" readonly></textarea>
+      <label class="field-label" for="share-code">Share code</label>
+      <textarea id="share-code" class="share-link" rows="3" readonly></textarea>
       <div class="share-actions">
-        <button id="copy-share-link" class="button button-primary" type="button">Copy link</button>
+        <button id="copy-share-code" class="button button-primary" type="button">Copy code</button>
         <p id="copy-status" class="location-status" role="status" aria-live="polite"></p>
       </div>
-      <p class="share-privacy">The link contains the shared details and is not encrypted. Anyone with it can view them. No data is uploaded.</p>
+      <p class="share-privacy">Send this code to someone. They can paste it below to view your details in this app. The code is not encrypted, so anyone with it can view them. No data is uploaded.</p>
+      <form id="open-share-form" class="open-share-form">
+        <label class="field-label" for="shared-code">View a shared code</label>
+        <textarea id="shared-code" class="share-link" rows="3" placeholder="Paste a share code here" required></textarea>
+        <div class="share-actions">
+          <button class="button button-secondary" type="submit">View shared details</button>
+          <p id="open-share-status" class="location-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </section>
 
     <section id="shared-details" class="planner-card share-card" hidden>
       <h2>Shared details</h2>
       <p id="shared-status" class="intro" role="status" aria-live="polite">This information was shared with you.</p>
       <div id="shared-content" class="shared-content"></div>
+      <button id="back-to-share" class="button button-secondary" type="button">Back to share</button>
     </section>
   </main>
 </body>
