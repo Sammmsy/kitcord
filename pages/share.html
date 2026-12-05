@@ -6,7 +6,7 @@
   <meta name="description" content="Share your timetable, campus location, and mensa seat.">
   <title>Share | Weekly Planner</title>
   <link rel="stylesheet" href="../styles.css">
-  <script type="module" src="../js/share-page.js"></script>
+  <script type="module" src="../js/share-page.js?v=2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -27,7 +27,7 @@
       <div>
         <p class="eyebrow">MAKE PLANS TOGETHER</p>
         <h1>Share</h1>
-        <p class="intro">Share your timetable, campus location, and mensa seat with one link.</p>
+        <p class="intro">Share your timetable, campus location, and mensa seat with one code.</p>
       </div>
     </section>
 
@@ -41,14 +41,14 @@
         <p id="copy-status" class="location-status" role="status" aria-live="polite"></p>
       </div>
       <p class="share-privacy">Send this code to someone. They can paste it below to view your details in this app. The code is not encrypted, so anyone with it can view them. No data is uploaded.</p>
-      <form id="open-share-form" class="open-share-form">
+      <div class="open-share-form">
         <label class="field-label" for="shared-code">View a shared code</label>
-        <textarea id="shared-code" class="share-link" rows="3" placeholder="Paste a share code here" required></textarea>
+        <textarea id="shared-code" class="share-link" rows="3" placeholder="Paste a share code here"></textarea>
         <div class="share-actions">
-          <button class="button button-secondary" type="submit">View shared details</button>
+          <button id="view-shared-code" class="button button-secondary" type="button">View shared details</button>
           <p id="open-share-status" class="location-status" role="status" aria-live="polite"></p>
         </div>
-      </form>
+      </div>
     </section>
 
     <section id="shared-details" class="planner-card share-card" hidden>

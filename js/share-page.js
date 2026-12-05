@@ -11,7 +11,7 @@ const sharedCodeField = document.querySelector("#shared-code");
 const copyButton = document.querySelector("#copy-share-code");
 const copyStatus = document.querySelector("#copy-status");
 const linkSummary = document.querySelector("#share-summary");
-const openShareForm = document.querySelector("#open-share-form");
+const viewSharedCode = document.querySelector("#view-shared-code");
 const openShareStatus = document.querySelector("#open-share-status");
 const sharedStatus = document.querySelector("#shared-status");
 const sharedContent = document.querySelector("#shared-content");
@@ -125,10 +125,15 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-openShareForm.addEventListener("submit", event => {
-  event.preventDefault();
+viewSharedCode.addEventListener("click", () => {
   openShareStatus.textContent = "";
-  showSharedData(sharedCodeField.value.trim());
+  const token = sharedCodeField.value.replace(/\s+/g, "");
+  if (!token) {
+    openShareStatus.textContent = "Paste a share code first.";
+    sharedCodeField.focus();
+    return;
+  }
+  showSharedData(token);
 });
 
 document.querySelector("#back-to-share").addEventListener("click", () => {
