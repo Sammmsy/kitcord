@@ -1,4 +1,5 @@
-import { loadCampusLocation, loadEvents, loadMensaTable } from "./storage.js";
+import { loadEvents, loadMensaTable } from "./storage.js";
+import { loadCampusLocation } from "./share-storage.js";
 import { DAYS, SLOTS } from "./timetable.js";
 import { AREAS } from "./mensa-config.js";
 import { decodeShareData, encodeShareData } from "./share-data.js";
