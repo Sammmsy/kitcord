@@ -6,7 +6,7 @@
   <meta name="description" content="Share your timetable, campus location, and mensa seat.">
   <title>Share | Weekly Planner</title>
   <link rel="stylesheet" href="../styles.css">
-  <script type="module" src="../js/share-page.js?v=3"></script>
+  <script type="module" src="../js/share-page.js?v=8"></script>
 </head>
 <body>
   <header class="site-header">
@@ -31,29 +31,59 @@
       </div>
     </section>
 
-    <section id="create-share" class="planner-card share-card">
-      <h2>Create a share code</h2>
-      <p id="share-summary" class="intro"></p>
-      <label class="field-label" for="share-code">Share code</label>
-      <textarea id="share-code" class="share-link" rows="3" readonly></textarea>
-      <div class="share-actions">
-        <button id="copy-share-code" class="button button-primary" type="button">Copy code</button>
-        <p id="copy-status" class="location-status" role="status" aria-live="polite"></p>
-      </div>
-      <p class="share-privacy">Send this code to someone. They can paste it below to view your details in this app. The code is not encrypted, so anyone with it can view them. No data is uploaded.</p>
-      <div class="open-share-form">
-        <label class="field-label" for="shared-code">View a shared code</label>
-        <textarea id="shared-code" class="share-link" rows="3" placeholder="Paste a share code here"></textarea>
+    <section id="create-share" class="share-tools-grid">
+      <section class="planner-card share-card share-tool-card">
+        <h2>Create a share code</h2>
+        <p id="share-summary" class="intro"></p>
+        <label class="field-label" for="sender-name">Your name (optional)</label>
+        <input id="sender-name" class="share-name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Alex">
+        <p id="name-storage-status" class="location-status" role="status" aria-live="polite"></p>
+        <label class="field-label" for="share-code">Share code</label>
+        <textarea id="share-code" class="share-link" rows="3" readonly></textarea>
         <div class="share-actions">
-          <button id="view-shared-code" class="button button-secondary" type="button">View shared details</button>
-          <p id="open-share-status" class="location-status" role="status" aria-live="polite"></p>
+          <button id="copy-share-code" class="button button-primary" type="button">Copy code</button>
+          <p id="copy-status" class="location-status" role="status" aria-live="polite"></p>
         </div>
-      </div>
+        <p class="share-privacy">Send this code to someone. They can paste it below to view your details in this app. The code is not encrypted, so anyone with it can view them. No data is uploaded.</p>
+      </section>
+
+      <section class="planner-card share-card share-tool-card">
+        <h2>Save shared data</h2>
+        <p class="intro">Paste a share code to add someone’s timetable, campus location, and Mensa seat to your saved list.</p>
+        <div class="open-share-form">
+          <label class="field-label" for="shared-code">Share code</label>
+          <textarea id="shared-code" class="share-link" rows="5" placeholder="Paste a share code here"></textarea>
+          <label class="field-label share-recipient-label" for="recipient-name">Save as (optional)</label>
+          <input id="recipient-name" class="share-name" type="text" maxlength="60" placeholder="Leave blank to use the sender's name">
+          <div class="share-actions">
+            <button id="save-share-code" class="button button-primary" type="button">Save data</button>
+            <p id="save-code-status" class="location-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="planner-card share-card saved-shares">
+        <h2 id="saved-shares-title">Saved shared details</h2>
+        <div class="saved-shares-actions">
+          <button id="delete-all-shares" class="button button-danger" type="button">Delete all</button>
+        </div>
+        <p id="saved-shares-empty" class="location-status">You haven't saved any shared details yet.</p>
+        <ul id="saved-shares-list" class="saved-share-list"></ul>
+        <p id="saved-shares-status" class="location-status" role="status" aria-live="polite"></p>
+      </section>
     </section>
 
     <section id="shared-details" class="planner-card share-card" hidden>
       <h2>Shared details</h2>
       <p id="shared-status" class="intro" role="status" aria-live="polite">This information was shared with you.</p>
+      <div id="save-shared-panel" class="save-shared-panel">
+        <label class="field-label" for="shared-name">Save as</label>
+        <input id="shared-name" class="share-name" type="text" maxlength="60" placeholder="Name this shared timetable">
+        <div class="share-actions">
+          <button id="save-shared-details" class="button button-primary" type="button">Save to my list</button>
+          <p id="save-shared-status" class="location-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
       <div id="shared-content" class="shared-content"></div>
       <button id="back-to-share" class="button button-secondary" type="button">Back to share</button>
     </section>

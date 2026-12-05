@@ -3,6 +3,7 @@ import { AREAS } from "./mensa-config.js";
 import { isCampusLocation } from "./campus-location.js";
 
 const MAX_TOKEN_LENGTH = 16000;
+const MAX_NAME_LENGTH = 60;
 const VALID_EVENT_KEYS = new Set(DAYS.flatMap(day => SLOTS.map(slot => `${day}|${slot.id}`)));
 
 function isRecord(value) {
@@ -16,7 +17,7 @@ function isMensaTable(value) {
 }
 
 function validatePayload(payload) {
-  if (!isRecord(payload) || payload.v !== 1 || !isRecord(payload.e)) return false;
+  if (!isRecord(payload) || payload.v !== 2 || !isRecord(payload.e)) return false;
 
   if (Object.entries(payload.e).some(([key, event]) =>
     !VALID_EVENT_KEYS.has(key)
@@ -27,11 +28,14 @@ function validatePayload(payload) {
   )) return false;
 
   return (payload.c === null || isCampusLocation(payload.c))
-    && (payload.m === null || isMensaTable(payload.m));
+    && (payload.m === null || isMensaTable(payload.m))
+    && typeof payload.n === "string"
+    && payload.n.length <= MAX_NAME_LENGTH;
 }
 
-export function encodeShareData({ events, location, mensa }) {
-  const payload = JSON.stringify({ v: 1, e: events, c: location, m: mensa });
+export function encodeShareData({ events, location, mensa, name }) {
+  const senderName = typeof name === "string" ? name.trim().slice(0, MAX_NAME_LENGTH) : "";
+  const payload = JSON.stringify({ v: 2, e: events, c: location, m: mensa, n: senderName });
   const bytes = new TextEncoder().encode(payload);
   const binary = Array.from(bytes, byte => String.fromCharCode(byte)).join("");
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
@@ -48,7 +52,7 @@ export function decodeShareData(token) {
     const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
     const payload = JSON.parse(new TextDecoder().decode(bytes));
     if (!validatePayload(payload)) throw new Error("Invalid share data.");
-    return { events: payload.e, location: payload.c, mensa: payload.m };
+    return { events: payload.e, location: payload.c, mensa: payload.m, name: payload.n };
   } catch {
     throw new Error("This share link is invalid or has been changed.");
   }
