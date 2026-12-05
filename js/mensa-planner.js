@@ -187,10 +187,12 @@ function renderSummary() {
 function toggleTable(area, tableId) {
   const same = selection && selection.area === area.id && selection.table === tableId;
   selection = same ? null : { area: area.id, table: tableId };
-  saveMensaTable(selection);
+  const saved = saveMensaTable(selection);
   syncTables();
   renderSummary();
-  notify(same ? "Table cleared" : "Table saved");
+  notify(saved
+    ? (same ? "Table cleared" : "Table saved")
+    : "Could not save your table in this browser.");
 }
 
 /* ---------- responsive sizing & zoom ---------- */
@@ -261,10 +263,10 @@ backButton.addEventListener("click", showOverview);
 
 clearButton.addEventListener("click", () => {
   selection = null;
-  saveMensaTable(null);
+  const saved = saveMensaTable(null);
   syncTables();
   renderSummary();
-  notify("Table cleared");
+  notify(saved ? "Table cleared" : "Could not clear your saved table in this browser.");
 });
 
 showOverview();

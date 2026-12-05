@@ -25,6 +25,14 @@ function refresh() {
   renderTimetable(timetable, events, openEventDialog);
 }
 
+function persistEvents(successMessage) {
+  if (!saveEvents(events)) {
+    notify("Could not save changes in this browser.");
+    return;
+  }
+  notify(successMessage);
+}
+
 function openEventDialog(day, slot, key, existingEvent) {
   activeKey = key;
   dialogTitle.textContent = existingEvent ? "Edit event" : "Add an event";
@@ -50,19 +58,17 @@ form.addEventListener("submit", event => {
     return;
   }
   events[activeKey] = { title };
-  saveEvents(events);
+  persistEvents("Event saved");
   closeDialog();
   refresh();
-  notify("Event saved");
 });
 
 deleteButton.addEventListener("click", () => {
   if (!activeKey || !events[activeKey]) return;
   delete events[activeKey];
-  saveEvents(events);
+  persistEvents("Event deleted");
   closeDialog();
   refresh();
-  notify("Event deleted");
 });
 
 document.querySelector("#close-dialog").addEventListener("click", closeDialog);
@@ -79,9 +85,8 @@ document.querySelector("#clear-week").addEventListener("click", () => {
   }
   if (!confirm("Clear all events for the week? This cannot be undone.")) return;
   events = {};
-  saveEvents(events);
+  persistEvents("All events cleared");
   refresh();
-  notify("All events cleared");
 });
 
 // Keep the constants imported here as a simple integrity check for future extensions.
